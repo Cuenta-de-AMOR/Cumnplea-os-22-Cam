@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Feliz Cumpleaños, Cam! 🎂✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Dancing+Script:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4a843;
+    --gold-light: #f0c96a;
+    --gold-pale: #fff8e7;
+    --rose: #c9697a;
+    --rose-light: #e8a0aa;
+    --deep: #1a0a2e;
+    --deep2: #2d1554;
+    --purple: #6b3fa0;
+    --purple-light: #9b6fd4;
+    --cream: #fdf6ee;
+    --cat-orange: #e8934a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== MAGIC CURSOR ===== */
+  .cursor-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 14px;
+    animation: sparkle-fade 0.8s ease-out forwards;
+  }
+  @keyframes sparkle-fade {
+    0% { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0.3) translateY(-20px); }
+  }
+
+  /* ===== STARS BG ===== */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== FLOATING CATS ===== */
+  .floating-cat {
+    position: fixed;
+    font-size: 28px;
+    pointer-events: none;
+    z-index: 1;
+    animation: float-cat linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes float-cat {
+    0% { transform: translateY(0px) rotate(-5deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    50% { transform: translateY(-30px) rotate(5deg); }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(0px) rotate(-5deg); opacity: 0; }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { position: relative; z-index: 2; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(107,63,160,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(201,105,122,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 70%, rgba(212,168,67,0.2) 0%, transparent 40%);
+    overflow: hidden;
+  }
+
+  .hero-sparkles {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+  }
+
+  .hp-badge {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    border: 1px solid rgba(212,168,67,0.4);
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    animation: glow-pulse 2s ease-in-out infinite;
+    background: rgba(212,168,67,0.05);
+  }
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(212,168,67,0.2); }
+    50% { box-shadow: 0 0 25px rgba(212,168,67,0.5), 0 0 50px rgba(212,168,67,0.2); }
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 30%, var(--rose-light) 60%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    animation: shimmer 3s ease-in-out infinite;
+    background-size: 200% auto;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+  }
+
+  .hero-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--rose-light);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fade-up 1s ease 0.5s forwards;
+  }
+
+  .hero-emojis {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fade-up 1s ease 0.8s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.2em;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(26, 10, 46, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,168,67,0.2);
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  nav a:hover {
+    color: var(--gold);
+    border-color: rgba(212,168,67,0.4);
+    background: rgba(212,168,67,0.08);
+  }
+
+  .spell-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin:0 0 36px 0;
+}
+
+.spell-tag{
+  padding:10px 16px;
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:999px;
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.88);
+  font-family:'Cinzel', serif;
+  font-size:0.95rem;
+  letter-spacing:0.04em;
+  text-transform:lowercase;
+  box-shadow:0 0 12px rgba(255,255,255,0.04);
+  transition:all 0.25s ease;
+}
+
+.spell-tag:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,0.1);
+  border-color:rgba(255,255,255,0.28);
+}
+
+  /* ===== SECTION TITLES ===== */
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .section-title span {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 15px auto 0;
+  }
+
+  /* ===== GALLERY ===== */
+  #galeria {
+    padding: 100px 20px;
+    background: linear-gradient(180deg, var(--deep) 0%, var(--deep2) 50%, var(--deep) 100%);
+  }
+
+  .gallery-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    columns: 4;
+    column-gap: 12px;
+  }
+  @media (max-width: 900px) { .gallery-grid { columns: 3; } }
+  @media (max-width: 600px) { .gallery-grid { columns: 2; } }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transform: translateY(30px);
+    opacity: 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .gallery-item.visible {
+    animation: reveal 0.6s ease forwards;
+  }
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .gallery-item:hover {
+    transform: scale(1.03) translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px rgba(212,168,67,0.2);
+    z-index: 10;
+  }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    transition: filter 0.3s;
+  }
+  .gallery-item:hover img {
+    filter: brightness(1.1) saturate(1.2);
+  }
+  .gallery-item::after {
+    content: '✨';
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* ===== LIGHTBOX ===== */
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,5,20,0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(10px);
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: 16px;
+    box-shadow: 0 0 60px rgba(212,168,67,0.3);
+    border: 1px solid rgba(212,168,67,0.3);
+  }
+  #lightbox-close {
+    position: absolute;
+    top: 20px; right: 30px;
+    font-size: 2rem;
+    color: var(--gold);
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: transform 0.2s;
+  }
+  #lightbox-close:hover { transform: rotate(90deg); }
+  .lb-nav {
+    display: flex;
+    gap: 20px;
+  }
+  .lb-btn {
+    background: rgba(212,168,67,0.15);
+    border: 1px solid rgba(212,168,67,0.4);
+    color: var(--gold);
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+  }
+  .lb-btn:hover { background: rgba(212,168,67,0.3); }
+
+  /* ===== CARTA ===== */
+  #carta {
+    padding: 100px 20px;
+    background: radial-gradient(ellipse at center, rgba(107,63,160,0.25) 0%, transparent 70%);
+  }
+
+  .carta-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(45,21,84,0.6) 0%, rgba(26,10,46,0.8) 100%);
+    border: 1px solid rgba(212,168,67,0.25);
+    border-radius: 24px;
+    padding: 60px;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(212,168,67,0.1);
+    backdrop-filter: blur(10px);
+  }
+  .carta-wrapper::before {
+    content: '⚡';
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    background: var(--deep);
+    padding: 0 15px;
+  }
+
+  .carta-deco-corners {
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(212,168,67,0.1);
+    border-radius: 18px;
+    pointer-events: none;
+  }
+
+  .carta-header {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .carta-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.9;
+    color: rgba(255,255,255,0.88);
+    text-align: justify;
+  }
+  .carta-body p { margin-bottom: 20px; }
+
+  .carta-firma {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--gold);
+    text-align: right;
+    margin-top: 30px;
+  }
+
+  /* Envelope animation */
+  .envelope-reveal {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .envelope-btn {
+    background: none;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    padding: 14px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .envelope-btn:hover {
+    background: rgba(212,168,67,0.1);
+    box-shadow: 0 0 30px rgba(212,168,67,0.3);
+  }
+  .carta-content { display: none; }
+  .carta-content.show { display: block; animation: fade-up 0.8s ease; }
+
+  /* ===== MOMENTOS ===== */
+  #momentos {
+    padding: 100px 20px;
+    background: linear-gradient(180deg, var(--deep) 0%, rgba(26,10,46,0.95) 100%);
+  }
+
+  .momentos-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .momento-card {
+    background: linear-gradient(135deg, rgba(45,21,84,0.5), rgba(26,10,46,0.7));
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .momento-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,168,67,0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .momento-card:hover::before { opacity: 1; }
+  .momento-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212,168,67,0.5);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .momento-icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+  .momento-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .momento-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ===== TAYLOR SECTION ===== */
+  #taylor {
+    padding: 100px 20px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,105,122,0.2) 0%, transparent 60%);
+    text-align: center;
+  }
+
+  .lyrics-ticker {
+    overflow: hidden;
+    border-top: 1px solid rgba(201,105,122,0.2);
+    border-bottom: 1px solid rgba(201,105,122,0.2);
+    padding: 20px 0;
+    margin: 40px 0;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 60px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--rose-light);
+    flex-shrink: 0;
+  }
+
+  .ts-eras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .era-tag {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px solid;
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .era-tag:hover { transform: scale(1.08); }
+
+  /* ===== HP SECTION ===== */
+  #hogwarts {
+    padding: 100px 20px;
+    background: linear-gradient(180deg, var(--deep2) 0%, var(--deep) 100%);
+    text-align: center;
+  }
+
+  .spell-container {
+    max-width: 700px;
+    margin: 0 auto 50px;
+  }
+  .spell-input-wrap {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .spell-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,168,67,0.3);
+    color: var(--gold-light);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.9rem;
+    padding: 12px 24px;
+    border-radius: 10px;
+    outline: none;
+    width: 280px;
+    letter-spacing: 0.1em;
+  }
+  .spell-input:focus { border-color: var(--gold); box-shadow: 0 0 20px rgba(212,168,67,0.2); }
+  .spell-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none;
+    color: var(--deep);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.75rem;
+    padding: 12px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+  }
+  .spell-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(212,168,67,0.3); }
+
+  #spell-result {
+    min-height: 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--purple-light);
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(107,63,160,0.1);
+    border: 1px solid rgba(107,63,160,0.2);
+    transition: all 0.3s;
+  }
+
+  .hp-houses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  @media (max-width: 500px) { .hp-houses { grid-template-columns: 1fr; } }
+  .house-card {
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .house-card:hover { transform: translateY(-5px); }
+  .house-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+  .house-name { font-size: 0.8rem; margin-bottom: 6px; }
+  .house-desc { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-style: italic; font-weight: 300; opacity: 0.8; }
+
+  /* ===== CATS SECTION ===== */
+  #gatitos {
+    padding: 100px 20px;
+    background: radial-gradient(ellipse at 30% 50%, rgba(232,147,74,0.15) 0%, transparent 60%);
+    text-align: center;
+  }
+
+  .cat-rain-btn {
+    background: none;
+    border: 2px solid var(--cat-orange);
+    color: var(--cat-orange);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    padding: 14px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 50px;
+  }
+  .cat-rain-btn:hover {
+    background: rgba(232,147,74,0.1);
+    box-shadow: 0 0 30px rgba(232,147,74,0.3);
+    transform: scale(1.05);
+  }
+
+  .cat-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .cat-fact {
+    background: linear-gradient(135deg, rgba(232,147,74,0.08), rgba(26,10,46,0.6));
+    border: 1px solid rgba(232,147,74,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s;
+  }
+  .cat-fact:hover {
+    transform: translateY(-5px) rotate(-1deg);
+    border-color: rgba(232,147,74,0.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  }
+  .cat-emoji { font-size: 2rem; display: block; margin-bottom: 10px; }
+  .cat-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ===== COUNTDOWN ===== */
+  #countdown-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(201,105,122,0.1), rgba(107,63,160,0.15));
+  }
+  .bday-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    color: var(--gold-light);
+    margin-top: 20px;
+    animation: glow-text 2s ease-in-out infinite;
+  }
+  @keyframes glow-text {
+    0%, 100% { text-shadow: 0 0 20px rgba(212,168,67,0.3); }
+    50% { text-shadow: 0 0 40px rgba(212,168,67,0.7), 0 0 80px rgba(212,168,67,0.3); }
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--deep);
+    border-top: 1px solid rgba(212,168,67,0.1);
+    position: relative;
+    z-index: 2;
+  }
+  .footer-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 15px;
+  }
+  .footer-hearts {
+    font-size: 1.5rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: block;
+    margin-bottom: 15px;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  .footer-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ===== MUSIC PLAYER ===== */
+  .music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    background: rgba(26,10,46,0.9);
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 50px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .music-player:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 20px rgba(212,168,67,0.2); }
+  .music-icon { font-size: 1.2rem; }
+  .music-text { font-family: 'Cinzel Decorative', serif; font-size: 0.55rem; color: var(--gold); letter-spacing: 0.1em; line-height: 1.4; }
+  .music-bars { display: flex; gap: 3px; align-items: flex-end; height: 16px; }
+  .music-bar {
+    width: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: music-bar 0.8s ease-in-out infinite alternate;
+  }
+  .music-bar:nth-child(2) { animation-delay: 0.15s; }
+  .music-bar:nth-child(3) { animation-delay: 0.3s; }
+  .music-bar:nth-child(4) { animation-delay: 0.45s; }
+  .music-bars.paused .music-bar { animation-play-state: paused; height: 4px; }
+  @keyframes music-bar {
+    from { height: 4px; }
+    to { height: 16px; }
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 600px) {
+    .carta-wrapper { padding: 30px 20px; }
+    .hp-houses { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- Floating cats -->
+<div id="floating-cats"></div>
+
+<!-- Music Player -->
+<div class="music-player" id="music-toggle" title="Música de Taylor Swift ♫">
+  <span class="music-icon">🎵</span>
+  <div>
+    <div class="music-text">TAYLOR SWIFT<br>Lover</div>
+  </div>
+  <div class="music-bars" id="music-bars">
+    <div class="music-bar"></div>
+    <div class="music-bar"></div>
+    <div class="music-bar"></div>
+    <div class="music-bar"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lb-nav">
+    <button class="lb-btn" id="lb-prev">← Anterior</button>
+    <button class="lb-btn" id="lb-next">Siguiente →</button>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-sparkles" id="hero-sparkles"></div>
+  <div class="hp-badge">✨ Feliz Cumpleaños ✨</div>
+  <h1 class="hero-title">¡Feliz Cumpleaños,<br>mi Cam! <3</h1>
+  <p class="hero-subtitle">Mi cielo, mi paz, mi todo 🌙</p>
+  <div class="hero-emojis">🐱 ⚡ 🎸 ✨ 💖 🦋 🌟</div>
+  <p class="scroll-hint">↓ scroll para la magia ↓</p>
+</section>
+
+<!-- NAV -->
+<nav>
+  <a href="#galeria">📷 Fotos</a>
+  <a href="#carta">💌 Carta</a>
+  <a href="#momentos">⭐ Momentos</a>
+  <a href="#taylor">🎸 Taylor</a>
+  <a href="#hogwarts">⚡ Hogwarts</a>
+  <a href="#gatitos">🐱 Gatitos</a>
+</nav>
+
+<!-- ===== GALERIA ===== -->
+<section id="galeria">
+  <h2 class="section-title"><span>Nuestras Fotos</span></h2>
+  <div class="gallery-grid" id="gallery-grid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ===== CARTA ===== -->
+<section id="carta">
+  <h2 class="section-title"><span>Una Cartita Para Ti</span></h2>
+  <div class="carta-wrapper">
+    <div class="carta-deco-corners"></div>
+    <div class="envelope-reveal" id="envelope-reveal">
+      <button class="envelope-btn" onclick="openLetter()">
+        💌 Abrir mi carta
+      </button>
+    </div>
+    <div class="carta-content" id="carta-content">
+      <p class="carta-header">Para el amor de mi vida, mi Cam ❤️</p>
+      <div class="carta-body">
+        <p>Hoy es un día para celebrar que existes, pero sobre todo, para agradecerte por dejarme ser parte de tu mundo. He estado recordando todo lo que hemos pasado desde aquel enero en el que empezamos a escribir esta historia, y no puedo evitar sonreír al ver lo mucho que hemos crecido juntos.</p>
+        <p>Desde que nos conocimos, cada momento a tu lado es mi parte favorita del día. Me encanta cómo nos apoyamos, cómo nos reímos de cualquier tontería y esa forma tan única que tienes de ver la vida. Eres mi cielo, mi descanso y mi mayor motivación.</p>
+        <p>Quiero que sepas que te amo demasiado, mucho más de lo que esta página pueden expresar. Gracias por ser mi compañera, por tus audios, por tus fotos y por hacerme sentir el hombre más afortunado cada vez que me dices "amor".</p>
+        <p>En este nuevo año de vida, mi único deseo es seguir caminando a tu lado, celebrando cada uno de tus logros y abrazándote en cada paso que des. Te mereces todo lo mejor del mundo hoy y siempre.</p>
+        <p>¡Feliz cumpleaños, mi vida! Siempre estaré aquí para ti.</p>
+      </div>
+      <p class="carta-firma">Con todo mi amor, Denzell. 💖</p>
+    </div>
+  </div>
+</section>
+<!-- ===== MOMENTOS ===== -->
+<section id="momentos">
+  <h2 class="section-title"><span>Unos cuantos Momentos</span></h2>
+  <div class="momentos-grid">
+    <div class="momento-card">
+      <span class="momento-icon">🫂</span>
+      <p class="momento-title">El abrazo que hacía falta</p>
+      <p class="momento-text">“solo te extraño mucho” y “quiero un abrazo”... desde que me dijiste eso, entendí que a veces amarte también es aparecer justo cuando más me necesitas, aunque no siempre sepa cómo arreglar el mundo por ti.</p>
+    </div>
+
+    <div class="momento-card">
+      <span class="momento-icon">🌷</span>
+      <p class="momento-title">Las flores para ti</p>
+      <p class="momento-text">Ese día en que aparecí con flores y tú me dijiste que te hice muy feliz... no sabes lo mucho que se quedó conmigo. Porque verte sonreír así me confirma que, si es por ti, siempre voy a querer llegar con algo bonito en las manos y amor del grande en el corazón.</p>
+    </div>
+
+    <div class="momento-card">
+      <span class="momento-icon">🏅</span>
+      <p class="momento-title">Antes del ranking</p>
+      <p class="momento-text">“Pase lo que pase, estoy para ti.” No fue solo una frase, amor; fue mi manera de recordarte que incluso cuando no podía estar a tu lado físicamente, estaba contigo en cada nervio, en cada duda y en cada paso que dabas antes de competir.</p>
+    </div>
+
+    <div class="momento-card">
+      <span class="momento-icon">💌</span>
+      <p class="momento-title">No eres una carga</p>
+      <p class="momento-text">Cuando me dijiste “no quiero ser una carga más”, solo quise abrazarte fuerte y borrarte esa idea para siempre. Tú nunca has sido un peso en mi vida; eres de las cosas más bonitas que me han pasado, incluso en los días en los que todo se siente demasiado.</p>
+    </div>
+
+    <div class="momento-card">
+      <span class="momento-icon">📚</span>
+      <p class="momento-title">Tus días pesados</p>
+      <p class="momento-text">Entre tesis, fisio, clases, ranking y cansancio, aun así me hacías espacio en tus días. Y yo me quedo con eso: con tu esfuerzo silencioso, con todo lo que cargas, y con la manera tan tuya de seguir adelante aunque a veces sientas que ya no puedes más. Valoro mucho cada acción y quiero ser recíproco.</p>
+    </div>
+
+    <div class="momento-card">
+      <span class="momento-icon">💍</span>
+      <p class="momento-title">Mi futura esposa</p>
+      <p class="momento-text">Cuando te dije “mi futura esposa”, es porque sí se siente así contigo. Como si incluso en lo cotidiano tuvieras esa forma tan tuya de enamorarme otra vez, de hacerme sentir afortunado y de volver hogar cualquier momento si es contigo a mi lado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TAYLOR ===== -->
+<section id="taylor">
+  <h2 class="section-title">
+    <span>La discografía de Taylor como culto a tu Diosa</span>
+  </h2>
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:rgba(255,255,255,0.6); font-style:italic; margin-bottom:40px;">
+    todos los álbumeeees 
+  </p>
+
+  <div class="lyrics-ticker">
+      <div class="ticker-inner" id="ticker">
+        <span class="ticker-item">🌟 Taylor Swift (2006)</span>
+        <span class="ticker-item">✨ Fearless (2008)</span>
+        <span class="ticker-item">💖 Speak Now (2010)</span>
+        <span class="ticker-item">🦋 Red (2012)</span>
+        <span class="ticker-item">🌙 1989 (2014)</span>
+        <span class="ticker-item">🐍 Reputation (2017)</span>
+        <span class="ticker-item">💘 Lover (2019)</span>
+        <span class="ticker-item">🍂 Folklore (2020)</span>
+        <span class="ticker-item">🌲 Evermore (2020)</span>
+        <span class="ticker-item">🕰️ Fearless (Taylor’s Version) (2021)</span>
+        <span class="ticker-item">🧣 Red (Taylor’s Version) (2021)</span>
+        <span class="ticker-item">🌌 Midnights (2022)</span>
+        <span class="ticker-item">💜 Speak Now (Taylor’s Version) (2023)</span>
+        <span class="ticker-item">🏙️ 1989 (Taylor’s Version) (2023)</span>
+        <span class="ticker-item">🖋️ The Tortured Poets Department (2024)</span>
+
+        <span class="ticker-item">🌟 Taylor Swift (2006)</span>
+        <span class="ticker-item">✨ Fearless (2008)</span>
+        <span class="ticker-item">💖 Speak Now (2010)</span>
+        <span class="ticker-item">🦋 Red (2012)</span>
+        <span class="ticker-item">🌙 1989 (2014)</span>
+        <span class="ticker-item">🐍 Reputation (2017)</span>
+        <span class="ticker-item">💘 Lover (2019)</span>
+        <span class="ticker-item">🍂 Folklore (2020)</span>
+        <span class="ticker-item">🌲 Evermore (2020)</span>
+        <span class="ticker-item">🕰️ Fearless (Taylor’s Version) (2021)</span>
+        <span class="ticker-item">🧣 Red (Taylor’s Version) (2021)</span>
+        <span class="ticker-item">🌌 Midnights (2022)</span>
+        <span class="ticker-item">💜 Speak Now (Taylor’s Version) (2023)</span>
+        <span class="ticker-item">🏙️ 1989 (Taylor’s Version) (2023)</span>
+        <span class="ticker-item">🖋️ The Tortured Poets Department (2024)</span>
+      </div>
+  </div>
+  
+  <div class="ts-eras">
+    <span class="era-tag" style="border-color:#7fb3a8; color:#7fb3a8; background:rgba(127,179,168,0.08)">🌟 Debut Era</span>
+    <span class="era-tag" style="border-color:#d8b24c; color:#d8b24c; background:rgba(216,178,76,0.08)">✨ Fearless Era</span>
+    <span class="era-tag" style="border-color:#9b6fd4; color:#9b6fd4; background:rgba(155,111,212,0.08)">💜 Speak Now Era</span>
+    <span class="era-tag" style="border-color:#c9697a; color:#c9697a; background:rgba(201,105,122,0.08)">🌹 Red Era</span>
+    <span class="era-tag" style="border-color:#6baed6; color:#6baed6; background:rgba(107,174,214,0.08)">🩵 1989 Era</span>
+    <span class="era-tag" style="border-color:#555; color:#aaa; background:rgba(100,100,100,0.08)">🐍 Reputation Era</span>
+    <span class="era-tag" style="border-color:#e8a0aa; color:#e8a0aa; background:rgba(232,160,170,0.08)">💖 Lover Era</span>
+    <span class="era-tag" style="border-color:#9aa08f; color:#9aa08f; background:rgba(154,160,143,0.08)">🍂 Folklore Era</span>
+    <span class="era-tag" style="border-color:#b08d66; color:#b08d66; background:rgba(176,141,102,0.08)">🌾 Evermore Era</span>
+    <span class="era-tag" style="border-color:#6f86c9; color:#6f86c9; background:rgba(111,134,201,0.08)">🌌 Midnights Era</span>
+    <span class="era-tag" style="border-color:#d7c6a5; color:#d7c6a5; background:rgba(215,198,165,0.10)">🖋️ TTPD Era</span>
+    <span class="era-tag" style="border-color:#e8934a; color:#e8934a; background:rgba(232,147,74,0.10)">🎭 Showgirl Era</span>
+    <span class="era-tag" style="border-color:#ffb3c7; color:#ffb3c7; background:rgba(255,179,199,0.10)">🎂 La Era Cam ← TÚ</span>
+  </div>
+</section>
+
+<!-- ===== HOGWARTS ===== -->
+<section id="hogwarts">
+  <h2 class="section-title"><span>Bienvenida a Hogwarts ⚡</span></h2>
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:rgba(255,255,255,0.6); font-style:italic; margin-bottom:50px;">
+    Cam, tú serías la bruja más poderosa(y especial ajsja) de toda la escuela, sin duda
+  </p>
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:rgba(255,255,255,0.6); font-style:italic; margin-bottom:24px;">
+    Recuerda los hechizooos:
+  </p>
+  
+  <div class="spell-list">
+    <span class="spell-tag">lumos</span>
+    <span class="spell-tag">alohomora</span>
+    <span class="spell-tag">expecto patronum</span>
+    <span class="spell-tag">wingardium leviosa</span>
+    <span class="spell-tag">accio</span>
+    <span class="spell-tag">riddikulus</span>
+    <span class="spell-tag">expelliarmus</span>
+    <span class="spell-tag">stupefy</span>
+    <span class="spell-tag">mischief managed</span>
+    <span class="spell-tag">felix felicis</span>
+  </div>
+  
+  <div class="spell-container">
+    <div class="spell-input-wrap">
+      <input class="spell-input" id="spell-input" placeholder="Escribe un hechizo :P" type="text">
+      <button class="spell-btn" onclick="castSpell()">🪄 Lanzar</button>
+    </div>
+    <div id="spell-result">Escribe cualquier hechizo y descubre su magia ✨</div>
+  </div>
+
+  <div class="hp-houses">
+    <div class="house-card" style="border-color:#c9697a; background:rgba(201,105,122,0.08);" onclick="showHouseMsg('Gryffindor')">
+      <span class="house-icon">🦁</span>
+      <div class="house-name" style="color:#c9697a">Gryffindor</div>
+      <div class="house-desc">Valentía y corazón</div>
+    </div>
+    <div class="house-card" style="border-color:#6baed6; background:rgba(107,174,214,0.08);" onclick="showHouseMsg('Ravenclaw')">
+      <span class="house-icon">🦅</span>
+      <div class="house-name" style="color:#6baed6">Ravenclaw</div>
+      <div class="house-desc">Sabiduría y creatividad</div>
+    </div>
+    <div class="house-card" style="border-color:#8aad7d; background:rgba(138,173,125,0.08);" onclick="showHouseMsg('Hufflepuff')">
+      <span class="house-icon">🦡</span>
+      <div class="house-name" style="color:#8aad7d">Hufflepuff</div>
+      <div class="house-desc">Lealtad y bondad</div>
+    </div>
+    <div class="house-card" style="border-color:#9b6fd4; background:rgba(155,111,212,0.08);" onclick="showHouseMsg('Slytherin')">
+      <span class="house-icon">🐍</span>
+      <div class="house-name" style="color:#9b6fd4">Slytherin</div>
+      <div class="house-desc">Ambición y astucia</div>
+    </div>
+  </div>
+  <p id="house-msg" style="margin-top:30px; font-family:'Dancing Script',cursive; font-size:1.3rem; color:var(--gold-light); min-height:40px; transition:all 0.3s;"></p>
+</section>
+
+<!-- ===== GATITOS ===== -->
+<section id="gatitos">
+  <h2 class="section-title"><span>Zona de Gatitos 🐱</span></h2>
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:rgba(255,255,255,0.6); font-style:italic; margin-bottom:40px;">
+    porque se que amas a los gatitos más que a todo (casi más que a mí jsdjajsd)
+  </p>
+  
+  <button class="cat-rain-btn" onclick="catRain()">🐾 ¡LLUVIA DE GATITOS??!??!</button>
+
+  <div class="cat-facts-grid">
+    <div class="cat-fact">
+      <span class="cat-emoji">😺</span>
+      <p class="cat-text">Los gatos ronronean en frecuencias que se han relacionado con relajación y recuperación. O sea: un gatito encima de ti es casi como medicina con patitas 💕</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">😻</span>
+      <p class="cat-text">Cuando un gato te mira y parpadea lento, básicamente te está diciendo que confía en ti. Es su manera elegante y peludita de decir “te quiero”.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">🐾</span>
+      <p class="cat-text">Los bigotes de un gato suelen ser casi tan anchos como su cuerpo, así saben por dónde sí caben. Son como un GPS adorable incorporado.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">🌙</span>
+      <p class="cat-text">Los gatos duermen muchísimas horas al día, pero siempre encuentran un ratito perfecto para ir a dormir justo encima de la persona que aman. Romanticismo felino puro.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">🎶</span>
+      <p class="cat-text">Muchos gatos maúllan más con humanos que con otros gatos. Literalmente desarrollan una voz especial para hablar con quienes quieren.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">💞</span>
+      <p class="cat-text">Cuando un gato se frota contra ti, no solo pide mimos: también te está marcando como parte de su mundo seguro. O sea, te escoge.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">🫶</span>
+      <p class="cat-text">Si un gato se acomoda panza arriba cerca de ti, está mostrando mucha confianza. No siempre significa “tócame”, pero sí significa “contigo me siento a salvo”.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">🐈</span>
+      <p class="cat-text">Los gatos pueden ser súper independientes, pero cuando aman a alguien lo siguen a todas partes como sombrita elegante. Amor felino: discreto, pero intensísimo.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">✨</span>
+      <p class="cat-text">Algunos gatos llevan “regalitos” a las personas que quieren, porque las consideran parte de su familia. Sí, su lenguaje del amor puede ser caótico, pero es amor igual.</p>
+    </div>
+
+    <div class="cat-fact">
+        <span class="cat-emoji">💗</span>
+        <p class="cat-text">Dicen que ganarse el cariño de un gato toma tiempo; por eso cuando uno te elige, se siente todavía más especial. Como los amores bonitos: suaves, pacientes y de verdad.</p>
+    </div>
+
+    <div class="cat-fact">
+      <span class="cat-emoji">🍞</span>
+      <p class="cat-text">Cuando un gato amasa con sus patitas sobre ti, no es casualidad: es una señal de comodidad, apego y cariño. Básicamente, si te hace “pan”, ya ganaste su corazoncito.</p>
+    </div>
+    
+    <div class="cat-fact">
+      <span class="cat-emoji">🤍</span>
+      <p class="cat-text">Cuando un gato te da un cabecito y se frota contigo, te está marcando como alguien suyo. Es su forma felina, elegante y preciosa de decir: “tú eres de mi familia”.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<section id="countdown-section">
+  <h2 class="section-title"><span>¡Hoy es tu día!</span></h2>
+  <p class="bday-message" id="bday-msg">🎂 Felicísimo cumpleaños, mi Cam ❤️</p>
+  <div style="margin-top:30px; font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:rgba(255,255,255,0.5); font-style:italic;">
+    Que este año sea tan mágico como estar contigo ✨
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-hearts">❤️🐱⚡🎸</span>
+  <p class="footer-title">HECHO CON TODO MI AMOR PARA MI CAM</p>
+  <p class="footer-sub">desde enero hasta siempre, contigo en las buenas y en la malas, tu novio🌙</p>
+  <p class="footer-sub">Denzell uwu</p>
+
+</footer>
+
+<script>
+// ===== IMAGES =====
+const images = [
+  '0b1ef4ab-d09a-4932-b4ab-874d12dd0bb0.jpg',
+  '0c4da86e-4552-4f61-bb36-c63f6110a966.jpeg',
+  '1092b849-aeb1-4605-98d8-7402ab58cf07.jpeg',
+  '120f986a-647b-4e21-822d-79b1082cf0a0.jpg',
+  '158d3d26-90d8-4c59-b368-799a6e4ff844.jpg',
+  '16051654-acc3-40aa-ab46-dd91ddbffc64.jpg',
+  '18c6560b-6810-46c4-b60a-9c14e82a5bd5.jpg',
+  '1a370679-51cd-4f7a-8e26-b5a73cc606f2.jpg',
+  '1ac29311-3bc7-4b91-b7fc-0b525ca9a016.jpeg',
+  '22f79c24-b326-4f37-afdb-a3ebbf397740.jpeg',
+  '267de062-0217-4261-9885-d50bc0761ee8.jpeg',
+  '2aac1ba7-84b6-486e-9a95-38e39266b956.jpeg',
+  '2ae84a0b-41f8-4fce-9c29-002ecde03f27.jpg',
+  '34f17fbd-8d84-46ec-b0f1-04fe1eb97ea6.jpeg',
+  '3507d6d9-f2cc-4f1a-9d3b-8793bf7dd828.jpeg',
+  '3790305b-6c5f-4e59-a9d5-4fee91e46a20.jpg',
+  '44c3035e-c7e0-4871-a41d-09235e010d21.jpeg',
+  '4a027221-f700-48db-a67d-9679833f7e70.jpeg',
+  '4cd6b70b-6cc6-4926-96fd-e725dd069eb7.jpeg',
+  '4e00da57-03eb-4f07-88d6-af2d733c5d9d.jpeg',
+  '51ecb746-9731-47f1-b16e-54f326d53987.jpg',
+  '57475ad8-6df8-4bdf-951f-3a835a36b7f0.jpg',
+  '5b790018-bbe0-438f-9af0-ce393aa077c5.jpeg',
+  '602cabf5-953a-4488-86ed-889391a7d0a7.jpg',
+  '60d16a17-5ca4-4619-a113-310f60c0323f.jpg',
+  '60e6e2f0-526c-4916-b142-ca16282e6252.jpeg',
+  '6365c064-938b-4b72-844b-229a0adcc710.jpeg',
+  '63e6dc9d-01ae-4897-aa27-06f978079fbd.jpg',
+  '6aa2730d-3aaa-4eb1-a2b6-a8a2d9e32be4.jpg',
+  '6c97b3aa-655e-46da-9dd4-98caeccc17d9.jpg',
+  '71520718-48bc-4617-9586-57a88ea7e3e1.jpg',
+  '779f3cb4-3493-45c7-b6f6-56c195d534b2.jpeg',
+  '780f7592-9209-48d1-aced-21adb7ba4d5c.jpeg',
+  '78cb9bc9-8545-4e5a-bd30-2bbf1b1751a0.jpeg',
+  '7eee765c-8024-45f5-8ef8-bacb90bb8965.jpg',
+  '7f0c25bc-e6eb-4e90-ad27-9cbdfdf164ea.jpeg',
+  '8121055a-55a1-42d4-bd59-dbf7d97871a9.jpg',
+  '8b7acab7-e755-410c-9e09-a56c048cf871.jpg',
+  '8e8b3ca0-eff0-461d-b204-60d39c5e649a.jpeg',
+  '8fb5d920-8a24-475d-825e-783c92ce0d9a.jpg',
+  '8fe498a5-b085-4183-aaea-84bf5f702749.jpg',
+  '9222c907-b83a-44c3-b4dc-31c177c78448.jpg',
+  '93d28738-95b7-487d-ae09-b9036861bf9b.jpg',
+  '9c423152-1d02-4eb9-9608-0ef938a8ca35.jpeg',
+  '9d15773d-660d-48e3-8822-d6eb034aba48.jpeg',
+  '9d345e93-dd2e-4ce6-9d66-bf05c352f2ba.jpg',
+  '9d9f2081-947a-4659-b436-f61c2c02ecbc.jpeg',
+  'a398ad30-3481-42b6-a935-a262eec81604.jpg'
+];
+
+// ===== GALLERY =====
+const grid = document.getElementById('gallery-grid');
+let currentLightboxIdx = 0;
+
+images.forEach((img, i) => {
+  const div = document.createElement('div');
+  div.className = 'gallery-item';
+  div.innerHTML = `<img src="images/${img}" alt="Foto ${i+1}" loading="lazy">`;
+  div.addEventListener('click', () => openLightbox(i));
+  grid.appendChild(div);
+});
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 50);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.gallery-item').forEach(el => observer.observe(el));
+
+// ===== LIGHTBOX =====
+function openLightbox(idx) {
+  currentLightboxIdx = idx;
+  document.getElementById('lightbox-img').src = `images/${images[idx]}`;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('lightbox-close').addEventListener('click', () => {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+});
+document.getElementById('lb-prev').addEventListener('click', () => {
+  currentLightboxIdx = (currentLightboxIdx - 1 + images.length) % images.length;
+  document.getElementById('lightbox-img').src = `images/${images[currentLightboxIdx]}`;
+});
+document.getElementById('lb-next').addEventListener('click', () => {
+  currentLightboxIdx = (currentLightboxIdx + 1) % images.length;
+  document.getElementById('lightbox-img').src = `images/${images[currentLightboxIdx]}`;
+});
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+  if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+  if (e.key === 'Escape') document.getElementById('lightbox-close').click();
+});
+
+// ===== LETTER =====
+function openLetter() {
+  document.getElementById('envelope-reveal').style.display = 'none';
+  const content = document.getElementById('carta-content');
+  content.classList.add('show');
+  // sparkle burst
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => createSparkle(Math.random() * window.innerWidth, Math.random() * window.innerHeight / 2 + window.innerHeight / 4), i * 60);
+  }
+}
+
+// ===== STARS CANVAS =====
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+for (let i = 0; i < 150; i++) {
+  stars.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.5,
+    a: Math.random(),
+    da: (Math.random() - 0.5) * 0.01,
+    speed: Math.random() * 0.2
+  });
+}
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.a = Math.max(0.1, Math.min(1, s.a + s.da));
+    if (s.a <= 0.1 || s.a >= 1) s.da *= -1;
+    s.y += s.speed;
+    if (s.y > canvas.height) s.y = 0;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,240,200,${s.a})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ===== SPARKLE CURSOR =====
+function createSparkle(x, y) {
+  const emojis = ['✨', '⭐', '💖', '🌟', '💫', '🦋', '🐱'];
+  const el = document.createElement('div');
+  el.className = 'cursor-sparkle';
+  el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.position = 'fixed';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 800);
+}
+let lastSparkle = 0;
+document.addEventListener('mousemove', e => {
+  if (Date.now() - lastSparkle > 100) {
+    createSparkle(e.clientX, e.clientY);
+    lastSparkle = Date.now();
+  }
+});
+
+// ===== FLOATING CATS =====
+const catContainer = document.getElementById('floating-cats');
+const catEmojis = ['🐱', '🐈', '😺', '😸', '🐾', '😻', '🙀'];
+function spawnCat() {
+  const cat = document.createElement('div');
+  cat.className = 'floating-cat';
+  cat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+  cat.style.left = Math.random() * 100 + 'vw';
+  cat.style.top = (40 + Math.random() * 40) + 'vh';
+  const dur = 4 + Math.random() * 4;
+  cat.style.animationDuration = dur + 's';
+  catContainer.appendChild(cat);
+  setTimeout(() => cat.remove(), dur * 1000);
+}
+setInterval(spawnCat, 1500);
+
+// ===== CAT RAIN =====
+function catRain() {
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const cat = document.createElement('div');
+      cat.style.cssText = `
+        position: fixed;
+        font-size: ${20 + Math.random() * 20}px;
+        left: ${Math.random() * 100}vw;
+        top: -50px;
+        z-index: 9998;
+        pointer-events: none;
+        animation: fall-cat ${1 + Math.random() * 2}s linear forwards;
+      `;
+      cat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+      if (!document.getElementById('fall-style')) {
+        const style = document.createElement('style');
+        style.id = 'fall-style';
+        style.textContent = '@keyframes fall-cat { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }';
+        document.head.appendChild(style);
+      }
+      document.body.appendChild(cat);
+      setTimeout(() => cat.remove(), 3000);
+    }, i * 100);
+  }
+}
+
+// ===== SPELLS =====
+const spells = {
+  'lumos': '💡 ¡Lumos! — Como tu sonrisa, que ilumina todo cuarto al que entras, Cam.',
+  'alohomora': '🔓 ¡Alohomora! — Tú abriste la puerta de mi corazón sin avisar, y ya no quiero que la cierres.',
+  'expecto patronum': '✨ ¡Expecto Patronum! — Tu patronus sería obviamente un gatito bomnito que brillaría como el sol.',
+  'wingardium leviosa': '🪶 ¡Wingardium Leviosa! — Tú me elevas cada vez que estoy abajo, eso es magia real.',
+  'accio': '💫 ¡Accio! — Accio Cam... espera, ya la tengo. Soy el mago más afortunado del mundooo jijijiji',
+  'riddikulus': '🎉 ¡Riddikulus! — Todo lo que te da miedo, juntos lo convertimos en algo que nos haga reír.',
+  'expelliarmus': '⚡ ¡Expelliarmus! — Harry Potter usó este hechizo para ganar. Tú solo tienes que sonreír para ganar todo.',
+  'stupefy': '🌟 ¡Stupefy! — Tú me dejaste así desde el primer día. Completamente stupefy.',
+  'mischief managed': '🗺️ Mischief Managed — La mejor aventura que jamás manejé fuiste tú, mi Cam.',
+  'felix felicis': '🍀 ¡Felix Felicis! — No necesito poción de suerte. Te tengo a ti.',
+};
+function castSpell() {
+  const input = document.getElementById('spell-input').value.toLowerCase().trim();
+  const result = document.getElementById('spell-result');
+  let msg = spells[input];
+  if (!msg) {
+    const defaults = [
+      `✨ "${input.charAt(0).toUpperCase() + input.slice(1)}"... ¡Hechizo activado! Tu magia personal es única, Cam.`,
+      `🌟 El Sombrero Seleccionador dice: ese hechizo lo inventaste tú, y funciona perfectamente.`,
+      `⚡ Hechizo desconocido, pero si lo lanzaste tú, seguro es el más poderoso de Hogwarts.`,
+    ];
+    msg = defaults[Math.floor(Math.random() * defaults.length)];
+  }
+  result.style.opacity = '0';
+  setTimeout(() => {
+    result.textContent = msg;
+    result.style.opacity = '1';
+  }, 200);
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => createSparkle(Math.random() * window.innerWidth, Math.random() * window.innerHeight), i * 80);
+  }
+}
+document.getElementById('spell-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') castSpell();
+});
+
+// ===== HOUSES =====
+const houseMsgs = {
+  'Gryffindor': '🦁 Gryffindor — tienes toda la valentía del mundo, Cam. Enfrentas la vida con el corazón en la mano y eso te hace heroína todos los días.',
+  'Ravenclaw': '🦅 Ravenclaw — esa mente tuya que siempre piensa, siempre analiza, siempre quiere aprender más. Ravenclaw sería tu hogar perfecto.',
+  'Hufflepuff': '🦡 Hufflepuff — la lealtad que tienes, la forma en que te preocupas por los tuyos... Hufflepuff sería la casa que más te merecería.',
+  'Slytherin': '🐍 Slytherin — tu ambición, tu determinación, tu "sí tengo que hacerlo y lo hago"... Slytherin te daría la bienvenida con los brazos abiertos.',
+};
+function showHouseMsg(house) {
+  document.getElementById('house-msg').textContent = houseMsgs[house];
+}
+
+// ===== MUSIC =====
+let musicPlaying = false;
+document.getElementById('music-toggle').addEventListener('click', () => {
+  musicPlaying = !musicPlaying;
+  const bars = document.getElementById('music-bars');
+  bars.classList.toggle('paused', !musicPlaying);
+  document.querySelector('.music-icon').textContent = musicPlaying ? '🎵' : '🔇';
+});
+
+// ===== HERO SPARKLES =====
+const heroSparkles = document.getElementById('hero-sparkles');
+for (let i = 0; i < 30; i++) {
+  const sp = document.createElement('div');
+  sp.style.cssText = `
+    position:absolute; font-size:${8+Math.random()*16}px;
+    left:${Math.random()*100}%; top:${Math.random()*100}%;
+    animation: hero-sp ${2+Math.random()*4}s ease-in-out infinite;
+    animation-delay: ${Math.random()*4}s;
+    opacity:0;
+  `;
+  sp.textContent = ['✨','⭐','💫','🌟'][Math.floor(Math.random()*4)];
+  const style = document.createElement('style');
+  const id = 'hs' + i;
+  sp.id = id;
+  heroSparkles.appendChild(sp);
+}
+if (!document.getElementById('hero-sp-style')) {
+  const st = document.createElement('style');
+  st.id = 'hero-sp-style';
+  st.textContent = `@keyframes hero-sp {
+    0%,100%{opacity:0;transform:scale(0.5) translateY(0);}
+    50%{opacity:0.8;transform:scale(1.2) translateY(-20px);}
+  }`;
+  document.head.appendChild(st);
+}
+
+// ===== BIRTHDAY MESSAGE =====
+const msgs = [
+  '🎂 ¡Feliz cumpleaños, mi niña! ❤️',
+  '🌙 Hoy el universo celebra que existes ✨',
+  '🐱 Que este año esté lleno de gatitos y Taylor Swift 🎸',
+  '⚡ Happy Birthday to you my only love ✨',
+  '💖 Te amo demasiado, mi vida, mi niña, mi cielo, mi todo 💖',
+];
+let msgIdx = 0;
+setInterval(() => {
+  const el = document.getElementById('bday-msg');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    msgIdx = (msgIdx + 1) % msgs.length;
+    el.textContent = msgs[msgIdx];
+    el.style.opacity = '1';
+  }, 500);
+}, 3000);
+</script>
+</body>
+</html>
