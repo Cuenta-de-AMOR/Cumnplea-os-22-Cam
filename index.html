@@ -732,6 +732,7 @@
     color: rgba(255,255,255,0.4);
     font-style: italic;
   }
+  
 
   /* ===== MUSIC PLAYER ===== */
   .music-player {
@@ -778,6 +779,9 @@
 </style>
 </head>
 <body>
+  <audio id="bg-music" loop preload="auto">
+    <source src="./Taylor Swift - So High School __ Lyrics + Español - BrunoTraductor Official.mp3" type="audio/mpeg">
+  </audio>
 
 <canvas id="stars-canvas"></canvas>
 
@@ -788,7 +792,7 @@
 <div class="music-player" id="music-toggle" title="Música de Taylor Swift ♫">
   <span class="music-icon">🎵</span>
   <div>
-    <div class="music-text">TAYLOR SWIFT<br>Lover</div>
+    <div class="music-text">TAYLOR SWIFT<br>So High School</div>
   </div>
   <div class="music-bars" id="music-bars">
     <div class="music-bar"></div>
@@ -1378,12 +1382,49 @@ function showHouseMsg(house) {
 }
 
 // ===== MUSIC =====
+const audio = document.getElementById('bg-music');
+const musicToggle = document.getElementById('music-toggle');
+const bars = document.getElementById('music-bars');
+const musicIcon = document.querySelector('.music-icon');
+
 let musicPlaying = false;
-document.getElementById('music-toggle').addEventListener('click', () => {
-  musicPlaying = !musicPlaying;
-  const bars = document.getElementById('music-bars');
-  bars.classList.toggle('paused', !musicPlaying);
-  document.querySelector('.music-icon').textContent = musicPlaying ? '🎵' : '🔇';
+bars.classList.add('paused');
+audio.volume = 1;
+
+async function playMusic() {
+  try {
+    await audio.play();
+    musicPlaying = true;
+    bars.classList.remove('paused');
+    musicIcon.textContent = '🎵';
+  } catch (error) {
+    musicPlaying = false;
+    bars.classList.add('paused');
+    musicIcon.textContent = '🔇';
+  }
+}
+
+function pauseMusic() {
+  audio.pause();
+  musicPlaying = false;
+  bars.classList.add('paused');
+  musicIcon.textContent = '🔇';
+}
+
+window.addEventListener('load', () => {
+  playMusic();
+});
+
+document.addEventListener('click', () => {
+  if (audio.paused) playMusic();
+}, { once: true });
+
+musicToggle.addEventListener('click', async () => {
+  if (audio.paused) {
+    await playMusic();
+  } else {
+    pauseMusic();
+  }
 });
 
 // ===== HERO SPARKLES =====
